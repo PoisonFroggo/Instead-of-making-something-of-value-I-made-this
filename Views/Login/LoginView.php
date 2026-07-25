@@ -1,6 +1,13 @@
+
 <?php require_once(__DIR__ . '/../../Config/bootstrap.php'); ?>
 <?php include(HEADER1); ?>
-    
+<?php
+    $usernameError = $usernameError ?? "";
+    $passwordError = $passwordError ?? "";
+    $loginError = $loginError ?? "";
+    $username = $username ?? "";
+?>
+
 <header>
     <h1>LOGIN</h1>
 </header>
@@ -21,7 +28,11 @@
             type="text"
             id="username"
             name="username"
-            required>
+            value="<?= htmlspecialchars($username) ?>">
+
+        <?php if (!empty($usernameError)): ?>
+            <span style="color:red;"><?= $usernameError ?></span>
+        <?php endif; ?>
 
         <br><br>
 
@@ -32,11 +43,16 @@
         <input
             type="password"
             id="password"
-            name="password"
-            required>
+            name="password">
+
+        <?php if (!empty($passwordError)): ?>
+            <span style="color:red;"><?= $passwordError ?></span>
+        <?php endif; ?>
 
         <br><br>
-
+            <?php if (!empty($loginError)): ?>
+                <p style="color:red;"><?= $loginError ?></p>
+            <?php endif; ?>
         <button type="submit">
             Login
         </button>

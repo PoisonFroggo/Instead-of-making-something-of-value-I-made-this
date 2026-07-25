@@ -11,15 +11,18 @@ error_reporting(E_ALL);
 //requires/includes
 require_once('Config/database.php');
 require_once('Config/bootstrap.php');
+require_once(LOGINS_MODEL_PATH .'/RegisterModel.php');
 //Include database functions
+
+
+//If token is detected and validated, then route the user to their page.
 
 //Start session with cookie
 
-setcookie('remember_me', 99, strtotime('1 year'), '/');
-if (isset($_COOKIE['remember_me'])) {
-    echo "Cookie is set! Value: " . htmlspecialchars($_COOKIE['remember_me']);
+if (isset($_COOKIE['remember_token'])) {
+    //echo "Remember token is set! Value: " . htmlspecialchars($_COOKIE['remember_token']);
 } else {
-    echo "Cookie is not set.";
+    //echo "Remember token is not set.";
 }
 
 
@@ -33,9 +36,18 @@ if($action === NULL) {
     }
 }
 
+if(autoLogin() == true) //checks if rememberme token is present
+    {
+        $action = 'autoLogin';
+    }
+
 switch ($action) {
     case 'login':
         include(LOGINS_CNTRL_PATH . '/LoginController.php');
+        break;
+    case 'autoLogin':
+        header("Location: ../Instead-of-making-something-of-value-I-made-this/Views/User/UserPageView.php");
+        exit();
         break;
 
     default:

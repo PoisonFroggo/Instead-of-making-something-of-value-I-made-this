@@ -4,12 +4,12 @@ require_once('bootstrap.php');
     $db_host = 'localhost';
     $db_name = 'lannie_db';
     $dsn = 'mysql:host=localhost;dbname=lannie_db';
-    $username = 'scanner';
-    $password = 'password';
+    $dBusername = 'scanner';
+    $dBpassword = 'password';
 
     //Attempt connection to Database
     try {
-        $db = new PDO($dsn, $username, $password);
+        $db = new PDO($dsn, $dBusername, $dBpassword);
     } catch (PDOException $e) {
         $error_message =$e->getMessage();
         include(DB_ERR);

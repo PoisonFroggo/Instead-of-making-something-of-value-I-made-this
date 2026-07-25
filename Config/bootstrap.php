@@ -19,10 +19,16 @@ define('DB_ERR', MODELS_PATH . '/database_error.php');
 define('HEADER1' , LAYOUT_PATH . '/header.php');
 define('FOOTER1' , LAYOUT_PATH . '/footer.php');
 
+define('USER_HEADER', LAYOUT_PATH .'/UserHeader.php');
+define('USER_FOOTER', LAYOUT_PATH . '/UserFooter.php');
+
 //Login related definitions
 define('LOGINS_CNTRL_PATH', CONTROLLERS_PATH . '/Login');
 define('LOGINS_VIEW_PATH', VIEWS_PATH . '/Login');
 define('LOGINS_MODEL_PATH', MODELS_PATH . '/Login');
+
+//User specific definitions
+define('USER_MODEL_PATH', MODELS_PATH . '/UserModels');
 
 //Stylesheet definitions
 define('CSS_PRAISE_GHERKIN', CSS_PATH . '/Praise_Gherkin_Source.css');
@@ -30,4 +36,18 @@ define('CSS_LOREDUMP', CSS_PATH . '/Loredump_Source.css');
 
 define('CSS_URL', '/CSS');
 define('CSS_PRAISE_GHERKIN2', CSS_URL . '/Praise_Gherkin_Source.css');
+
+
+// 1. Detect if the connection is secure
+$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
+
+// 2. Get the domain name (e.g., localhost or mysite.com)
+$domain = $_SERVER['HTTP_HOST'];
+
+// 3. Combine them to make your Web Root URL
+define('WEB_ROOT', $protocol . $domain . '/Instead-of-making-something-of-value-I-made-this');
+
+// 4. Define your page using the web URL
+define('USER_PAGE', WEB_ROOT . '/Views/User/UserPageView.php');
+
 ?>

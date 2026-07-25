@@ -26,16 +26,68 @@ switch ($action) {
         break;
     
     case 'login':
-        $username = filter_input(INPUT_POST, 'username');
-        $password = filter_input(INPUT_POST, 'password');
-        loginUser($username, $password);
+        $username = trim(filter_input(INPUT_POST, 'username') ?? '');
+        $password = trim(filter_input(INPUT_POST, 'password') ?? '');
+
+        $usernameError = "";
+        $passwordError = "";
+
+        if ($username === "") {
+            $usernameError = "Username is required.";
+        }
+
+        if ($password === "") {
+            $passwordError = "Password is required.";
+        }
+
+        // Redisplay form if validation fails
+        if ($usernameError || $passwordError) {
+            include(LOGINS_VIEW_PATH . '/LoginView.php');
+            break;
+        }
+
+        if (!loginUser($username, $password)) {
+            $loginError = "Invalid username or password.";
+            include(LOGINS_VIEW_PATH . '/LoginView.php');
+            break;
+        }
+
+        //echo "Login successful!";
+        header("Location: ../Instead-of-making-something-of-value-I-made-this/Views/User/UserPageView.php");
         break;
 
     case 'register':
-        $username = filter_input(INPUT_POST, 'username');
-        $password = filter_input(INPUT_POST, 'password');
-        createUser($username, $password);
-        break;
+        $username = trim(filter_input(INPUT_POST, 'username') ?? '');
+        $password = trim(filter_input(INPUT_POST, 'password') ?? '');
+
+        $usernameError = "";
+        $passwordError = "";
+        $registerError = "";
+
+        if ($username === "") {
+            $usernameError = "Username is required.";
+        }
+
+        if ($password === "") {
+            $passwordError = "Password is required.";
+        }
+
+        // Redisplay form if empty fields exist
+        if ($usernameError || $passwordError) {
+            include(LOGINS_VIEW_PATH . '/RegisterView.php');
+            break;
+        }
+
+        $result = createUser($username, $password);
+
+        if ($result !== true) {
+            $registerError = $result;
+            include(LOGINS_VIEW_PATH . '/RegisterView.php');
+            break;
+        }
+
+        echo $username . " registered successfully";
+    break;
         
 }
 ?>
