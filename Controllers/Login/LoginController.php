@@ -24,6 +24,10 @@ switch ($action) {
     case 'account_register':
         include(LOGINS_VIEW_PATH . '/RegisterView.php');
         break;
+
+    case 'banking':
+        header("Location: Unit3/Views/BankingView.html");
+        break;
     
     case 'login':
         $username = trim(filter_input(INPUT_POST, 'username') ?? '');

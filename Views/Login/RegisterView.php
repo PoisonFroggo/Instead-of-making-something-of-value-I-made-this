@@ -16,6 +16,7 @@ $username = $username ?? "";
     <nav>
         <p><a href=".?action=account_login">Login</a></p>
         <p><a href=".?action=account_register">Register</a></p>
+        <p><a href=".?action=banking">BANK</a></p>
     </nav>
 
     <div1>

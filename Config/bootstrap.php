@@ -12,6 +12,7 @@ define('MODELS_PATH', ROOT . '/Models');
 define('VIEWS_PATH', ROOT . '/Views');
 define('CSS_PATH', '/CSS');
 define('LAYOUT_PATH' , VIEWS_PATH . '/Layout');
+define('BANKING_PATH', ROOT. '/Unit3');
 
 define('DATABASE', CONFIG_PATH . '/database.php');
 define('DB_ERR', MODELS_PATH . '/database_error.php');
@@ -50,4 +51,6 @@ define('WEB_ROOT', $protocol . $domain . '/Instead-of-making-something-of-value-
 // 4. Define your page using the web URL
 define('USER_PAGE', WEB_ROOT . '/Views/User/UserPageView.php');
 
+//Banking
+define('BANKING_VIEW', BANKING_PATH . '/Views');
 ?>
