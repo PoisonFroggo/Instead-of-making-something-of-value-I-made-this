@@ -36,7 +36,8 @@ if($action === NULL) {
     }
 }
 
-if(autoLogin() == true) //checks if rememberme token is present
+//Admin pages have their own login, so a user's remember-me token must not redirect them away
+if(strpos($action, 'admin_') !== 0 && autoLogin() == true) //checks if rememberme token is present
     {
         $action = 'autoLogin';
     }
@@ -46,7 +47,7 @@ switch ($action) {
         include(LOGINS_CNTRL_PATH . '/LoginController.php');
         break;
     case 'autoLogin':
-        header("Location: ../Instead-of-making-something-of-value-I-made-this/Views/User/UserPageView.php");
+        header("Location: " . USER_PAGE);
         exit();
         break;
 

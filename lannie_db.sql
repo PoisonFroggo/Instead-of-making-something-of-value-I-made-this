@@ -23,16 +23,16 @@ DROP TABLE IF EXISTS `accounts`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `accounts` (
-  `account_id` int NOT NULL,
+  `account_id` int NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL,
   `account_number` varchar(20) NOT NULL,
   `account_type` enum('checking','savings') NOT NULL,
   `balance` decimal(15,2) DEFAULT '0.00',
   `status` enum('active','frozen','closed') DEFAULT 'active',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`account_id`),
   UNIQUE KEY `account_number` (`account_number`),
   UNIQUE KEY `account_id` (`account_id`),
-  UNIQUE KEY `account_id_2` (`account_id`),
   KEY `user_id` (`user_id`),
   CONSTRAINT `accounts_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

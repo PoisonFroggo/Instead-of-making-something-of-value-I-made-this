@@ -1,0 +1,68 @@
+CIS 225 Unit 3 Project
+
+====================
+====Requirements====
+====================
+
+1. Create a DFD for a banking application that includes the following features:
+	- An accounts database
+	- Sessions/Logins
+	- Pages for the home, login, account info, and other features
+	- Admin access to account management tools
+
+2. Use the language/framework of your choice to build a client, server, and interface.
+	- Python is excluded from this by instructor preference.
+	- Node.js, Next.js, or Express.js are recommended. 
+	- Typescript is strongly recommended over JavaScript
+
+3. Implement mitigations for potential or active vulnerabilities in your application. 
+	- We covered a number of different vulnerabilities in class. I expect that you've considered all of them for this application.
+	- You should use HTTP/TLS, but should not include your cert or key. Instead, include instructions for where you had your cert/key and I will generate my own.
+		-Your presentation should show that you are using https and a cert/key.
+		-Your passphrase should probably be stored in another file that is not included in your submission.
+		-DO NOT USE A PASSPHRASE THAT YOU USE FOR ANYTHING ELSE. 
+	- You may use third party dependencies/libraries to complete common tasks, however you must also justify their security.
+	- Be sure to examine the supply chain and all software involved in your app.
+	- Did you check your language for vulnerabilities? Your framework?
+	- If you utilized AI assistants to build portions of your code, did you analyze that code? Do you understand it?
+
+4. Present your application in class, or record your presentation. 
+	- You should be sure to highlight any mitigations you implemented and what security considerations you made.
+	- Reviewing it with your peers, or anyone who's willing to give feedback is suggested, but not required.
+
+
+====================
+====Deliverables====
+====================
+
+	-   A zip file containing, or link to your application's source code.
+		-DO NOT EXPORT YOUR CERTIFICATE, KEY, OR PASSPHRASE. 
+	-   Recording of your presentation, maximum of 10 minutes. (Optional if you present on campus/in class)
+	
+	Note: You may be required to meet with your instructor to further explore your project. 
+
+====================
+====Competencies====
+====================
+
+Your score on each competency will use the following scale:
+	4 - Mastered
+		Student demonstrates exceptional use of the competency at a level comparable to industry standard
+	3 - Proficient
+		Student applies the competency in a manner that demonstrates comprehensive understanding of the topics at near industry standard (or expected standard for course)
+	2 - Approaching
+		Student applies the competency, but there are errors with the application OR the demonstrated approach does not best fit the requirements
+	1 - Attempted
+		Student applies the competency, but there are errors with the application AND the demonstrated approach does not best fit the requirements
+	0 - Incomplete	
+		Student did not demonstrate the competency
+
+The competencies for this project are:
+
+Critical Thinking:
+	__/4 : Analyze and fix software vulnerabilities in code and implement best practices for data assurance within a secure and user friendly UX
+
+Communication: 
+	__/4 : Student outlines mitigation techniques including technical details in a clear and concise manner for a technical audience.
+
+Final Score: __/4

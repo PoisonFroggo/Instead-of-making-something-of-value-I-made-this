@@ -15,6 +15,7 @@
     <nav>
         <p><a href=".?action=account_login">Login</a></p>
         <p><a href=".?action=account_register">Register</a></p>
+        <p><a href=".?action=admin_login">Admin</a></p>
     </nav>
     <div1>
     <form action="." method="post">

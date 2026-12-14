@@ -49,7 +49,8 @@ $domain = $_SERVER['HTTP_HOST'];
 define('WEB_ROOT', $protocol . $domain . '/Instead-of-making-something-of-value-I-made-this');
 
 // 4. Define your page using the web URL
-define('USER_PAGE', WEB_ROOT . '/Views/User/UserPageView.php');
+define('USER_PAGE', 'https://localhost:5173/'); // React user page served by Vite (npm run dev)
+define('ADMIN_PAGE', 'https://localhost:5173/admin'); // React admin page served by Vite
 
 //Banking
 define('BANKING_VIEW', BANKING_PATH . '/Views');
